@@ -1,6 +1,8 @@
-import { Module } from '@nestjs/common';
+import { Global, Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { UserRepository } from './repository/user.repository';
 
+@Global()
 @Module({
   imports: [
     TypeOrmModule.forRoot({
@@ -15,5 +17,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
       logging: false,
     }),
   ],
+  providers: [UserRepository],
+  exports: [UserRepository],
 })
 export class DatabaseModule {}

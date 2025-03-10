@@ -6,7 +6,7 @@ import { Logger } from '@nestjs/common';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   const config = new ConfigService();
-  const PORT = config.get<number>('SERVER_PORT', 3000);
+  const PORT = config.get<number>('SERVER_PORT', 3030);
   const logger = new Logger();
   await app.listen(PORT, () => {
     logger.log(`Server running in port: ${PORT}`);
