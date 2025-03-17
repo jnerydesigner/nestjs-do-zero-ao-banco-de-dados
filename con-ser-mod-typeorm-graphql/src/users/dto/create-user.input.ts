@@ -7,4 +7,7 @@ export class CreateUserInput {
 
   @Field(() => String)
   email: string;
+
+  @Field(() => String, { nullable: true })
+  phone: string;
 }

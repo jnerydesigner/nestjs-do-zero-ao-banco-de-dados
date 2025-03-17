@@ -1,6 +1,8 @@
 import { Global, Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UserRepository } from './repository/user.repository';
+import { NumberContactRepository } from './repository/number-contact.repository';
+import { ContactBookRepository } from './repository/contact-book.repository';
 
 @Global()
 @Module({
@@ -17,7 +19,7 @@ import { UserRepository } from './repository/user.repository';
       logging: false,
     }),
   ],
-  providers: [UserRepository],
-  exports: [UserRepository],
+  providers: [UserRepository, NumberContactRepository, ContactBookRepository],
+  exports: [UserRepository, NumberContactRepository, ContactBookRepository],
 })
 export class DatabaseModule {}
