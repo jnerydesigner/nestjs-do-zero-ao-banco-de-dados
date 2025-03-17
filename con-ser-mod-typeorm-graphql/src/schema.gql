@@ -1,0 +1,87 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type NumberContactEntity {
+  id: Int!
+  phone: String!
+  user: UserEntity!
+}
+
+type UserEntity {
+  id: Int!
+  name: String!
+  email: String!
+  numberContacts: [NumberContactEntity!]!
+}
+
+type UsersResponseFake {
+  users: [UserResponseFaker!]!
+}
+
+type UserResponseFaker {
+  id: Int!
+  name: String!
+  email: String!
+  numberContacts: [NumberContactsResponse!]!
+}
+
+type NumberContactsResponse {
+  id: Int!
+  phone: String!
+}
+
+type ContactBookResponse {
+  id: Int!
+  name: String!
+  email: String!
+  contacts: [ContactsResponse!]!
+}
+
+type ContactsResponse {
+  id: Int!
+  name: String!
+  email: String!
+  numberContacts: [NumberContactsResponse!]
+}
+
+type Query {
+  users: [UserEntity!]!
+  user(id: Int!): ContactBookResponse!
+  login(email: String!): UserEntity!
+  contactBook(email: String!): [UserEntity!]!
+  findContactBook(email: String!): ContactBookResponse!
+}
+
+type Mutation {
+  createUser(createUserInput: CreateUserInput!): UserEntity!
+  updateUser(updateUserInput: UpdateUserInput!): UserEntity!
+  removeUser(id: Int!): UserEntity!
+  createFakerUser(qtd: Int!): UsersResponseFake!
+  createUserFaker(qtd: Int!): [UsersResponseFake!]!
+  createNumberContact(createContactNumberInput: CreateContactNumberInput!): UserEntity!
+  createContactBook(contactBookInput: ContactBookInput!): ContactBookResponse!
+}
+
+input CreateUserInput {
+  name: String!
+  email: String!
+  phone: String
+}
+
+input UpdateUserInput {
+  name: String
+  email: String
+  phone: String
+  id: Int!
+}
+
+input CreateContactNumberInput {
+  email: String!
+  phone: String!
+}
+
+input ContactBookInput {
+  emailPrincipal: String!
+  emailContactBook: String!
+}
